@@ -259,8 +259,9 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 
 let st={g:{},d:{},cur:0};
-try{const s=JSON.parse(localStorage.getItem("gradeMeaning")||"null");if(s&&s.g)st={...st,...s}}catch(e){}
-const keepLocal=()=>{try{localStorage.setItem("gradeMeaning",JSON.stringify(st))}catch(e){}};
+const SKEY="gradeMeaning:"+((new URLSearchParams(location.search).get("s")||"solo").toUpperCase());
+try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s&&s.g)st={...st,...s}}catch(e){}
+const keepLocal=()=>{try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}};
 
 function renderGrade(){
   const S=ST[st.cur];
