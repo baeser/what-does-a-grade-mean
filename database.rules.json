@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "sessions": {
+      "$code": {
+        "responses": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['t']) && (!newData.child('sentence').exists() || newData.child('sentence').val().length <= 400) && (!newData.child('question').exists() || newData.child('question').val().length <= 400)"
+          }
+        }
+      }
+    }
+  }
+}

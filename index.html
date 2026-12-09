@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Does a Grade Mean?</title>
+<meta name="description" content="A professional-learning exercise: grade five sample gradebooks, see how much grades vary, and build a shared vision of what a grade means.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, collegial PD — a facilitator's handout, not a lecture.
+   IDEA: a teacher's gradebook printout that you mark in pen.
+   PICTURE: the live gradebook itself, with a handwritten grade circled in the margin.
+   COLOUR and TYPE: Dexter maroon fields, gold accent, red-pen ink; Libre Franklin titles, Source Sans body, Caveat for the pen.
+   LAYOUT: maroon header band, four-step tabs, one working view at a time. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15100f);--ink:light-dark(#1d1416,#f2ece9);--mute:light-dark(#6b5d5f,#b3a5a3);--line:light-dark(#e6dcda,#3a2e2d);--panel:light-dark(#faf6f5,#1f1716);--maroon:light-dark(#7a1f2b,#c0525f);--mfield:#6e1a26;--gold:#d4a72c;--pen:light-dark(#c4202b,#ff6b6b);--soft:light-dark(#f4e9e7,#2a1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:14px}
+button{font:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--mfield);color:#fff;padding-bottom:0}
+.kick{font-weight:600;color:var(--gold);font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hero p.lede{max-width:66ch;margin:14px 0 26px;color:#f3e3e0}
+.sess{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px;font-size:15px;color:#f3e3e0}
+.sess b{font:800 20px "Libre Franklin",sans-serif;color:var(--gold);letter-spacing:.04em}
+.sess button,.sess input{min-height:44px;border-radius:8px;font:600 15px "Source Sans 3",sans-serif;padding:0 14px}
+.sess button{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+.sess input{width:9em;border:0;text-transform:uppercase;font-size:16px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{color:#f3e3e0;text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center;gap:8px}
+.tabs a b{display:inline grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);font-size:13px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}.tabs a[aria-current=page] b{background:var(--maroon);color:#fff}
+</style>
+<header class="band hero"><div class="wrap">
+  <p class="kick">FLC Design Cohort · Meaningful Assessment</p>
+  <h1>Same gradebook. What grade?</h1>
+  <p class="lede">You'll see five students from the same 9-week course. The gradebook's calculated grade is hidden. Look at the evidence and assign the grade you believe the student earned. Then we'll see how much our grades agree, and what our design principles say a grade should mean.</p>
+  <div class="sess" id="sess"></div>
+  <nav class="tabs" aria-label="Steps">
+    <a href="#grade"><b>1</b>Grade five students</a>
+    <a href="#spread"><b>2</b>See the spread</a>
+    <a href="#principles"><b>3</b>Design principles</a>
+    <a href="#agreement"><b>4</b>Our shared vision</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.gb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media(max-width:900px){.gb{grid-template-columns:minmax(0,1fr)}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.pills button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font-weight:600}
+.pills button[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.pills button .done{color:var(--gold);margin-left:4px}
+.sheet{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:2px solid var(--maroon)}
+.sheet-h h2{font-size:26px}
+.weights{display:flex;gap:6px;flex-wrap:wrap}.weights span{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--soft);white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--bg)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+td.miss{color:var(--pen)}
+.where{font-size:13px;white-space:nowrap}.where.in{color:var(--maroon);font-weight:600}
+td.note{font-size:14px;color:var(--mute)}
+.hidden-calc{padding:12px 18px;font-size:14px;color:var(--mute);background:var(--bg)}
+.pick{position:sticky;top:16px;border:1px solid var(--line);border-radius:12px;padding:18px}
+.circle{width:132px;height:132px;margin:4px auto 10px;display:grid;place-items:center;font:700 64px/1 Caveat,cursive;color:var(--pen);position:relative}
+.circle svg{position:absolute;inset:0;width:100%;height:100%}
+.circle.empty{color:var(--line);font-size:30px}
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+.letters button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700}
+.letters button[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:#fff}
+.letters button.f{grid-column:span 3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.chips button{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:14px;text-align:left}
+.chips button[aria-pressed=true]{border-color:var(--maroon);background:var(--soft);font-weight:700}
+.go{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font-weight:700}
+.go:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<main>
+<section class="view band" id="v-grade"><div class="wrap">
+  <div class="pills" id="pills"></div>
+  <div class="gb">
+    <div class="sheet">
+      <div class="sheet-h"><div><h2 id="sname"></h2><p class="mute small" style="margin:4px 0 0">US History · 9-week term · same assignments for every student</p></div>
+        <div class="weights"><span>Practice / homework 20%</span><span>Quizzes 20%</span><span>Tests 45%</span><span>Project 15%</span></div></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Week</th><th>Assignment</th><th>Category</th><th>Where</th><th>Score</th><th>Teacher note</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="hidden-calc">The gradebook's calculated percentage is hidden on purpose. Grade the evidence, not the formula.</p>
+    </div>
+    <aside class="pick" aria-label="Assign a grade">
+      <h3>Your grade</h3>
+      <div class="circle empty" id="circle">?</div>
+      <div class="letters" id="letters"></div>
+      <h3 style="font-size:16px">What drove your decision most?</h3>
+      <p class="mute small" style="margin:2px 0 0">Choose up to two.</p>
+      <div class="chips" id="chips"></div>
+      <button class="go" id="next" disabled>Next student</button>
+    </aside>
+  </div>
+  <p class="mute small" style="margin-top:18px">Students, scores and notes are fictional, written for this exercise.</p>
+</div></section>
+
+<style>
+.spread-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.spread-top p{max-width:62ch;margin:8px 0 0}
+.status{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+.cards{display:grid;gap:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+@media(max-width:1000px){.card{grid-template-columns:150px minmax(0,1fr)}.card .rules{grid-column:1/-1}}
+@media(max-width:560px){.card{grid-template-columns:minmax(0,1fr)}}
+.card h3{font-size:22px}.card .tag{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.mine{font:700 52px/1 Caveat,cursive;color:var(--pen)}.mine.none{font:14px "Source Sans 3";color:var(--mute)}
+.hist h4,.rules h4{margin:0 0 8px;font:700 14px "Libre Franklin",sans-serif;color:var(--mute)}
+.bar{display:grid;grid-template-columns:24px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--maroon);min-width:2px;transition:width .5s}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.rules table td{padding:6px 8px;font-size:14px}.rules td.l{font-weight:800;white-space:nowrap;text-align:right}
+.range{display:inline-block;margin-top:8px;font-weight:700;color:var(--maroon)}
+.callout{margin-top:28px;padding:22px;border-left:5px solid var(--gold);background:var(--panel);border-radius:0 12px 12px 0}
+.callout p{margin:6px 0 0;max-width:72ch}
+</style>
+<section class="view band" id="v-spread"><div class="wrap">
+  <div class="spread-top"><div><h2>One gradebook, many grades</h2>
+    <p>For each student: your grade, how the room graded, and what five common grading rules produce from the exact same scores. None of these rules is a trick. Each one is in use in real classrooms, sometimes down the hall from each other.</p></div>
+    <span class="status" id="status">Connecting to the room…</span></div>
+  <div class="cards" id="cards"></div>
+  <div class="callout"><h3>Talk it over</h3>
+    <p>Where did our grades agree, and where did they scatter? For the student with the widest spread, what was each of us actually reporting: mastery, compliance, growth, effort, or trust in the evidence?</p>
+    <p class="mute">The distinction is not simply whether we have grading practices. It is whether and how a shared principle guides them.</p></div>
+</div></section>
+
+<style>
+.ma{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start;margin-bottom:44px}
+@media(max-width:860px){.ma{grid-template-columns:minmax(0,1fr)}}
+.quote{background:var(--mfield);color:#fff;border-radius:14px;padding:28px}
+.quote .k{color:var(--gold);font-weight:700;font-size:14px}
+.quote blockquote{margin:10px 0 0;font:700 clamp(24px,3vw,32px)/1.15 "Libre Franklin",sans-serif}
+.quote p{color:#f3e3e0;margin:14px 0 0}
+.align{display:grid;gap:12px}
+.align div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.align b{display:block;font-family:"Libre Franklin",sans-serif}
+.align .g{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}
+.align .g em{font-style:normal;font-weight:700;color:var(--maroon)}
+.grid8{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.p8{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:16px;background:var(--panel)}
+.p8 h3{font-size:16px;color:var(--maroon)}.p8 .w{margin:6px 0 10px;font-weight:600}
+.p8 .q{font-size:15px;margin:0;color:var(--mute)}
+.threec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:760px){.threec{grid-template-columns:minmax(0,1fr)}}
+.threec div{padding:18px;border-radius:10px;background:var(--soft)}
+.threec p{margin:6px 0 0}
+</style>
+<section class="view band" id="v-principles"><div class="wrap">
+  <div class="ma">
+    <div class="quote"><span class="k">FLC design principle</span>
+      <blockquote>Meaningful Assessment: Assessment yields timely, relevant, actionable evidence.</blockquote>
+      <p>Meaningful assessment is not limited to the Assessment element of the framework. It influences learning experience design, instruction, and adult learning.</p>
+      <p><b>How are learners and educators using evidence to inform what happens next?</b></p></div>
+    <div><h2 style="margin-bottom:6px">Examples of alignment</h2>
+      <p class="mute" style="margin:0 0 14px">The principle's wording, with what it asks of a grade.</p>
+      <div class="align" id="align"></div></div>
+  </div>
+  <h2>FLC network design principles, applied to grading</h2>
+  <p class="mute" style="max-width:70ch;margin:8px 0 0">Shared agreements about what learners should consistently experience. They guide how we design learning, teach, and assess, without requiring everyone to teach the same way. Each card asks one question of the grades we give.</p>
+  <div class="grid8" id="grid8"></div>
+  <h2 style="margin-top:48px">The 3Cs: what makes a shared vision possible</h2>
+  <div class="threec" id="threec"></div>
+</div></section>
+
+<style>
+.prac{display:grid;gap:14px;margin:18px 0 44px;counter-reset:p}
+.prac div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;border-bottom:1px solid var(--line);padding:4px 0 16px}
+.prac div::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--maroon);color:#fff;font:800 18px "Libre Franklin",sans-serif}
+.prac h3{font-size:19px}.prac p{margin:4px 0 0;max-width:72ch}
+.prac .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.prac .t span{font-size:13px;padding:2px 9px;border-radius:6px;background:var(--soft);color:var(--maroon);font-weight:600}
+.capture{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.capture{grid-template-columns:minmax(0,1fr)}}
+.form{border:2px solid var(--maroon);border-radius:12px;padding:20px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+textarea{width:100%;min-height:92px;font:16px/1.5 "Source Sans 3",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.wall{display:grid;gap:10px;max-height:520px;overflow:auto;padding-right:4px}
+.wall div{padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.wall p{margin:0}.wall .qq{margin-top:6px;font-size:15px;color:var(--mute)}
+.saved{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.4em}
+</style>
+<section class="view band" id="v-agreement"><div class="wrap">
+  <h2>Toward a shared vision of a grade</h2>
+  <p class="mute" style="max-width:70ch;margin:8px 0 0">Coherence does not require identical practice. These are candidate agreements for discussion, drawn from the FLC principles above. They are not adopted policy. Each is tagged with the principles it serves.</p>
+  <div class="prac" id="prac"></div>
+  <div class="capture">
+    <form class="form" id="form">
+      <h3>Capture</h3>
+      <p class="mute small" style="margin:4px 0 0">One example of what a grade should mean, and one question it raises about our system.</p>
+      <label for="sent">A grade in our system should tell a learner and family…</label>
+      <textarea id="sent" maxlength="400" placeholder="…what the learner knows and can do right now against our explicit outcomes."></textarea>
+      <label for="ques">One question this raises about our system</label>
+      <textarea id="ques" maxlength="400" placeholder="If practice doesn't count, how do we help learners see why it matters?"></textarea>
+      <button class="go" style="margin-top:14px" type="submit">Add to the room's wall</button>
+      <p class="saved" id="saved"></p>
+    </form>
+    <div><h3>The room's wall</h3><p class="mute small" style="margin:4px 0 12px">Shown without names.</p><div class="wall" id="wall"><p class="mute">No entries yet. Add the first one.</p></div></div>
+  </div>
+</div></section>
+</main>
+
+<style>footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}footer p{margin:0;max-width:80ch}</style>
+<footer class="band"><div class="wrap"><p>Grades you assign and anything you add to the wall are shared with everyone in this session, shown only as combined counts and unsigned text. No names or accounts are collected. Principle wording is from the FLC Design Cohort, December 2026.</p></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ===== PASTE YOUR FIREBASE WEB APP CONFIG HERE (Project settings > Your apps) ===== */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBEpcslEsH3Uaodwxa9CuXtv6B6LnPaixg",
+  authDomain:"what-does-a-grade-mean.firebaseapp.com",
+  databaseURL:"https://what-does-a-grade-mean-default-rtdb.firebaseio.com",
+  projectId:"what-does-a-grade-mean",
+  appId:"1:601374487273:web:9c0143615b81056f137678"
+};
+/* ================================================================================ */
+{
+const A=[[1,"Homework 1","Practice",0],[2,"Quiz 1","Quiz",1],[2,"Homework 2","Practice",0],[3,"Homework 3","Practice",0],[4,"Test 1","Test",1],[5,"Homework 4","Practice",0],[5,"Quiz 2","Quiz",1],[6,"Project: policy brief","Project",0],[7,"Homework 5","Practice",0],[7,"Quiz 3","Quiz",1],[8,"Homework 6","Practice",0],[9,"Test 2","Test",1]];
+const W={Practice:20,Quiz:20,Test:45,Project:15};
+const ST=[
+ {id:"maya",name:"Maya",tag:"Does everything asked. Mastery hasn't come yet.",s:[100,62,100,100,60,100,64,86,100,63,100,61],n:{0:"On time, complete",4:"Came to help sessions twice",7:"Group project, strong collaborator"}},
+ {id:"jordan",name:"Jordan",tag:"Masters the content. Skips the practice.",s:[100,92,null,null,95,90,94,91,null,96,null,97],n:{2:"Missing",3:"Missing",8:"Missing; said he already knew it",10:"Missing"}},
+ {id:"sam",name:"Sam",tag:"A rough start, then real growth.",s:[70,48,75,null,52,85,74,88,90,90,95,93],n:{1:"Struggled with sourcing",3:"Missing",4:"Retake offered, not taken",11:"Strongest essay in section"}},
+ {id:"alex",name:"Alex",tag:"Flawless out-of-class work. In-class evidence tells another story.",s:[100,58,100,100,55,100,60,99,100,57,100,59],n:{0:"Submitted 11:58 pm, flawless",5:"Polished, no errors",7:"Written at home; no drafts or notes submitted",9:"Couldn't explain key terms from own homework"}},
+ {id:"riley",name:"Riley",tag:"Steady, solid work, plus one zero.",s:[85,86,80,90,84,85,85,null,80,88,88,87],n:{7:"Not submitted. Family emergency weeks 5–6; no make-up arranged"}}
+];
+const LET=["A","A-","B+","B","B-","C+","C","C-","D+","D","D-","F"],CUT=[93,90,87,83,80,77,73,70,67,63,60,0];
+const toL=p=>LET[CUT.findIndex(c=>p>=c-1e-9)];
+const DRV=["Mastery on tests and quizzes","Completion and responsibility","Growth over time","Effort","Missing work","Not sure the work is theirs"];
+const RULES=[
+ {n:"Traditional average",d:"Every category counts; missing work is a zero.",o:{}},
+ {n:"50% floor",d:"Missing work is recorded as 50, not 0.",o:{miss:50}},
+ {n:"Practice is practice",d:"Homework gets feedback, not points.",o:{keep:a=>a[2]!="Practice"}},
+ {n:"Most recent evidence",d:"Summative work from the second half of the term.",o:{keep:a=>a[2]!="Practice"&&a[0]>=5}},
+ {n:"Observed evidence",d:"Only work completed in class.",o:{keep:a=>a[3]}}
+];
+function calc(sc,{miss=0,keep=()=>true}){const c={};A.forEach((a,i)=>{if(!keep(a))return;(c[a[2]]??=[]).push(sc[i]==null?miss:sc[i])});let t=0,w=0;for(const k in c){t+=c[k].reduce((x,y)=>x+y)/c[k].length*W[k];w+=W[k]}return t/w}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+let st={g:{},d:{},cur:0};
+try{const s=JSON.parse(localStorage.getItem("gradeMeaning")||"null");if(s&&s.g)st={...st,...s}}catch(e){}
+const keepLocal=()=>{try{localStorage.setItem("gradeMeaning",JSON.stringify(st))}catch(e){}};
+
+function renderGrade(){
+  const S=ST[st.cur];
+  $("pills").innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${i==st.cur}">${i+1}. ${s.name}${st.g[s.id]?`<span class="done">✓</span>`:""}</button>`).join("");
+  $("sname").textContent=S.name;
+  $("rows").innerHTML=A.map((a,i)=>{const v=S.s[i];return `<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]=="Practice"?"Practice / HW":a[2]}</td><td><span class="where ${a[3]?"in":""}">${a[3]?"In class":"Out of class"}</span></td><td class="num ${v==null?"miss":""}">${v==null?"—":v+"%"}</td><td class="note">${S.n[i]?esc(S.n[i]):""}</td></tr>`}).join("");
+  const g=st.g[S.id],c=$("circle");
+  c.className="circle"+(g?"":" empty");
+  c.innerHTML=g?`<svg viewBox="0 0 132 132" aria-hidden="true"><path d="M70 10C34 8 10 34 12 66s28 56 58 54 50-26 50-56S98 16 62 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>${esc(g)}`:"?";
+  $("letters").innerHTML=LET.map(l=>`<button data-l="${l}" class="${l=="F"?"f":""}" aria-pressed="${g==l}">${l}</button>`).join("");
+  const d=st.d[S.id]||[];
+  $("chips").innerHTML=DRV.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${d.includes(i)}">${x}</button>`).join("");
+  $("next").disabled=!g;
+  $("next").textContent=ST.some(s=>s.id!=S.id&&!st.g[s.id])?"Next student":"See the spread";
+}
+$("pills").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cur=+b.dataset.i;keepLocal();renderGrade()});
+$("letters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.g[ST[st.cur].id]=b.dataset.l;keepLocal();renderGrade();queueSave()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=ST[st.cur].id,i=+b.dataset.d,d=st.d[id]||[];st.d[id]=d.includes(i)?d.filter(x=>x!=i):[...d,i].slice(-2);keepLocal();renderGrade();queueSave()});
+$("next").addEventListener("click",()=>{const later=ST.findIndex((s,i)=>i>st.cur&&!st.g[s.id]),any=ST.findIndex(s=>!st.g[s.id]);
+  if(later>-1)st.cur=later;else if(any>-1)st.cur=any;else{location.hash="spread";return}
+  keepLocal();renderGrade();scrollTo({top:0,behavior:"smooth"})});
+
+let room=[];
+function renderSpread(){
+  const n=room.length;
+  $("cards").innerHTML=ST.map(S=>{
+    const mine=st.g[S.id];
+    const counts={A:0,B:0,C:0,D:0,F:0};room.forEach(r=>{const g=r.grades&&r.grades[S.id];if(typeof g=="string"&&counts[g[0]]!=null)counts[g[0]]++});
+    const tot=Object.values(counts).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(counts));
+    const res=RULES.map(r=>{const p=calc(S.s,r.o);return {...r,p,l:toL(p)}});
+    const idx=res.map(r=>LET.indexOf(r.l)),hi=LET[Math.min(...idx)],lo=LET[Math.max(...idx)];
+    return `<article class="card"><div><h3>${S.name}</h3><p class="tag">${S.tag}</p><div class="mine ${mine?"":"none"}">${mine?esc(mine):"Not graded yet"}</div>${mine?`<p class="mute small" style="margin:0">your grade</p>`:""}</div>
+    <div class="hist"><h4>How the room graded${tot?` (${tot})`:""}</h4>${tot?Object.entries(counts).map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join(""):`<p class="mute small">${n?"No grades for this student yet.":"Room results appear here as colleagues finish."}</p>`}</div>
+    <div class="rules"><h4>Same scores, five rules</h4><table><tbody>${res.map(r=>`<tr><td><b>${r.n}</b><br><span class="mute">${r.d}</span></td><td class="num">${r.p.toFixed(1)}%</td><td class="l">${r.l}</td></tr>`).join("")}</tbody></table><span class="range">Range: ${hi} to ${lo}</span></div></article>`}).join("");
+}
+
+const ALIGN=[
+ ["Learning Experience","Learning experiences include authentic opportunities to demonstrate knowledge and apply skills.","A grade should rest on these demonstrations, and on evidence we can trust was the learner's own. Authentic work done out of sight is the easiest for AI to produce."],
+ ["Instruction","Educators gather evidence during learning and adjust instruction and support in response.","Evidence gathered during learning is for adjusting, not averaging. Early attempts shouldn't permanently drag down a final judgment."],
+ ["Assessment","Learners understand expectations, receive actionable feedback, and have opportunities to improve their work.","If learners can improve, the grade should reflect the improved evidence. Improvement shown in a new performance is stronger than a resubmitted product."],
+ ["Professional Learning","Educators examine learner work, calibrate expectations, and strengthen assessment and feedback practices.","A shared vision is built by grading the same work together and talking through the differences, as you just did."]];
+$("align").innerHTML=ALIGN.map(a=>`<div><b>${a[0]}</b>${a[1]}<p class="g"><em>For grading:</em> ${a[2]}</p></div>`).join("");
+
+const P8=[
+ ["Learner Agency","All learners make important decisions about their own learning daily.","Can learners read their grade and decide what to work on next?"],
+ ["Meaningful Assessment","Assessment yields timely, relevant, actionable evidence.","Does the grade come from evidence that is current, relevant to the outcome, and useful?"],
+ ["Personalization","All learners move actively through different pathways and pacing.","Does our grading penalize a learner who got there later or by a different route?"],
+ ["Engagement & Belonging","All learners access high-quality facilitation in a positive environment.","Does one zero or one bad week signal to a learner that they can't recover?"],
+ ["Differentiated Support","Support arrives on time and matches learner need.","Does the grade trigger support while there's still time to use it?"],
+ ["Mastery","All learners progress based on evidence of mastery, not seat time.","Is the grade a measure of mastery, or of completion and compliance?"],
+ ["Outcomes","Common expectations are explicit, measurable, and transferable.","Would two teachers looking at the same evidence land on the same grade?"],
+ ["Relevance","Real-world learning supports college, career, and civic readiness.","Where do we report the habits that matter for careers and civic life, like deadlines and collaboration?"]];
+$("grid8").innerHTML=P8.map(p=>`<div class="p8"><h3>${p[0]}</h3><p class="w">${p[1]}</p><p class="q">${p[2]}</p></div>`).join("");
+
+const C3=[["Commitment","Belief, ownership, and willingness to persist","Do our staff believe grades have drifted from their purpose? The spread you just saw is the evidence."],["Capacity","People, knowledge, skills, and time to act","Do we have time to calibrate on common work, and the know-how to design reassessment?"],["Conditions","Structures, resources, routines, and authority that make action possible","Does our gradebook let us separate achievement from work habits? Who has the authority to set shared agreements?"]];
+$("threec").innerHTML=C3.map(c=>`<div><h3>${c[0]}</h3><p><b>${c[1]}</b></p><p class="mute">${c[2]}</p></div>`).join("");
+
+const PR=[
+ ["Agree on one sentence: what a grade means","Write it down before debating any practice. For example: a grade is our best current judgment of what a learner knows and can do against our explicit outcomes.",["Outcomes","Mastery"]],
+ ["Report achievement and work habits separately","Responsibility, collaboration and deadlines matter, so report them in their own place instead of blending them into the achievement grade. That way teachers keep what they value, and the grade keeps its meaning.",["Mastery","Relevance"]],
+ ["Practice earns feedback, not points","Homework and early attempts are for learning. Grade the evidence of learning, not the practice that leads to it. This also takes away the reason to hand practice to AI.",["Meaningful Assessment","Learner Agency"]],
+ ["Most recent evidence carries the most weight","When a learner shows mastery later, that new evidence replaces or outweighs the earlier evidence. Averaging keeps old struggles in the grade forever.",["Mastery","Personalization","Differentiated Support"]],
+ ["Grade evidence gathered under conditions we trust","In the age of AI, work produced out of sight shows access to a tool, not learning. Anchor grades in observed performance: in-class writing, conferences, oral defense, visible drafts.",["Meaningful Assessment","Outcomes"]],
+ ["Missing evidence means incomplete, not zero","A zero averages a missing piece of evidence as if it were the worst possible performance. Treat it as a gap to close with support and a make-up path.",["Differentiated Support","Engagement & Belonging"]],
+ ["Calibrate together, every year","Score common learner work in PLCs and talk through differences. This is the professional learning that keeps a shared vision from drifting.",["Outcomes","Meaningful Assessment"]]];
+$("prac").innerHTML=PR.map(p=>`<div><span><h3>${p[0]}</h3><p>${p[1]}</p><span class="t">${p[2].map(t=>`<span>${t}</span>`).join("")}</span></span></div>`).join("");
+
+function renderWall(){
+  const items=room.filter(r=>typeof r.sentence=="string"&&r.sentence.trim()).sort((a,b)=>(b.t||0)-(a.t||0));
+  $("wall").innerHTML=items.length?items.map(r=>`<div><p>${esc(r.sentence)}</p>${r.question?`<p class="qq">Question: ${esc(r.question)}</p>`:""}</div>`).join(""):`<p class="mute">No entries yet. Add the first one.</p>`;
+}
+
+const VIEWS=["grade","spread","principles","agreement"];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"grade";
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x==v));
+  document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("href")=="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(v=="spread")renderSpread();if(v=="agreement")renderWall();}
+addEventListener("hashchange",()=>{route();scrollTo({top:0})});
+
+let ref=null,uid=null,mydoc={},saving=false,pending=false,timer;
+const okCode=c=>/^[A-Z0-9]{4,8}$/.test(c||"");
+const qs=new URLSearchParams(location.search);let code=(qs.get("s")||"").toUpperCase();if(!okCode(code))code="";
+const linkFor=c=>location.origin+location.pathname+"?s="+c;
+function renderSess(){
+  const s=$("sess");
+  if(code)s.innerHTML=`<span>Session code <b>${code}</b></span><button type="button" id="copy">Copy link for this group</button><button type="button" id="newS">Start a new session</button><span id="cmsg" aria-live="polite"></span>`;
+  else s.innerHTML=`<label for="jc" style="margin:0;font-weight:600">Session code</label><input id="jc" maxlength="8" autocomplete="off"><button type="button" id="join">Join</button><button type="button" id="newS">Start a new session</button>`;
+}
+function setCode(c){location.href=linkFor(c)+location.hash}
+$("sess").addEventListener("click",async e=>{const id=e.target.id;
+  if(id=="newS"){const ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<5;i++)c+=ch[Math.floor(Math.random()*ch.length)];setCode(c)}
+  if(id=="join"){const c=$("jc").value.trim().toUpperCase();if(okCode(c))setCode(c);else $("jc").focus()}
+  if(id=="copy"){try{await navigator.clipboard.writeText(linkFor(code));$("cmsg").textContent="Link copied"}catch(err){$("cmsg").textContent=linkFor(code)}}});
+$("sess").addEventListener("keydown",e=>{if(e.target.id=="jc"&&e.key=="Enter")$("join").click()});
+function queueSave(){clearTimeout(timer);timer=setTimeout(save,600)}
+async function save(){if(!ref||!uid)return;if(saving){pending=true;return}saving=true;
+  try{await ref.child(uid).set({sentence:mydoc.sentence||"",question:mydoc.question||"",grades:{...st.g},drivers:{...st.d},t:Date.now()})}catch(e){$("status").textContent="Your grades are saved on this device only."}
+  saving=false;if(pending){pending=false;save()}}
+$("form").addEventListener("submit",async e=>{e.preventDefault();const s=$("sent").value.trim(),q=$("ques").value.trim();if(!s){$("saved").textContent="Write your sentence first.";return}
+  mydoc={sentence:s,question:q};
+  if(!ref||!uid){room=[...room.filter(r=>!r._me),{sentence:s,question:q,t:Date.now(),_me:1}];renderWall();$("saved").textContent="Shown here only. Join a session to share with the room.";return}
+  await save();$("saved").textContent="Added to the wall.";});
+
+renderSess();route();renderGrade();
+const solo=m=>{$("status").textContent=m||"Working solo: room results aren't connected."};
+(async()=>{
+  const configured=typeof firebase!="undefined"&&!FIREBASE_CONFIG.apiKey.startsWith("PASTE");
+  if(!configured)return solo("Working solo: Firebase isn't set up yet.");
+  if(!code)return solo("Enter a session code above to see the room's results.");
+  const to=setTimeout(()=>solo("Couldn't reach the room. Your work is saved on this device."),10000);
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;
+    ref=firebase.database().ref("sessions/"+code+"/responses");
+    ref.on("value",snap=>{clearTimeout(to);
+      const v=snap.val()||{};room=Object.entries(v).map(([k,d])=>({...d,_id:k}));
+      const me=v[uid];if(me)mydoc={sentence:me.sentence||"",question:me.question||""};
+      $("status").textContent=`${room.length} ${room.length==1?"colleague has":"colleagues have"} responded in session ${code}`;
+      if($("v-spread").classList.contains("on"))renderSpread();if($("v-agreement").classList.contains("on"))renderWall();
+    },()=>{clearTimeout(to);solo("Couldn't read the room's results. Check the database rules.")});
+    if(Object.keys(st.g).length)queueSave();
+  }catch(e){clearTimeout(to);solo("Couldn't connect. Is Anonymous sign-in turned on in Firebase?")}
+})();
+}
+</script>
+</body>
+</html>
